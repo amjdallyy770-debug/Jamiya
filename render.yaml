@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: jamiya-demo
+    runtime: python
+    plan: free
+    buildCommand: python -m py_compile server.py
+    startCommand: python server.py
+    envVars:
+      - key: DB_PATH
+        value: /tmp/jamiya-demo.db
+      - key: COOKIE_SECURE
+        value: "1"
